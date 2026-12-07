@@ -1,0 +1,14 @@
+# Compilación y Java
+target/
+*.class
+*.jar
+*.log
+
+# IntelliJ IDEA y otros IDEs
+.idea/
+*.iml
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
