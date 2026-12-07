@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.estetica_canina_colita_feliz/com.example.estetica_canina_colita_feliz.HelloApplication
+                                com.example.estetica_canina_colita_feliz/com.example.estetica_canina_colita_feliz.App
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
