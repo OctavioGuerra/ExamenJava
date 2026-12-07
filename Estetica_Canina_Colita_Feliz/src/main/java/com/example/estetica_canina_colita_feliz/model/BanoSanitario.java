@@ -1,29 +1,32 @@
 package com.example.estetica_canina_colita_feliz.model;
 
 public class BanoSanitario extends AtencionMascota{
-    private String tipoDeShampu;
-    private double requiereLimpiezaDeOidos;
+    private String tipoDeShampoo;
+    private boolean requiereLimpiezaDeOidos;
 
-    public BanoSanitario(int fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, double requiereLimpiezaDeOidos, String tipoDeShampu) {
+    public BanoSanitario(String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, boolean requiereLimpiezaDeOidos, String tipoDeShampu) {
         super(fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
         this.requiereLimpiezaDeOidos = requiereLimpiezaDeOidos;
-        this.tipoDeShampu = tipoDeShampu;
+        this.tipoDeShampoo = tipoDeShampu;
     }
 
-    public double getRequiereLimpiezaDeOidos() {
+    public boolean getRequiereLimpiezaDeOidos() {
         return requiereLimpiezaDeOidos;
     }
 
-    public void setRequiereLimpiezaDeOidos(double requiereLimpiezaDeOidos) {
+    public void setRequiereLimpiezaDeOidos(boolean requiereLimpiezaDeOidos) {
         this.requiereLimpiezaDeOidos = requiereLimpiezaDeOidos;
     }
 
-    public String getTipoDeShampu() {
-        return tipoDeShampu;
+    public String getTipoDeShampoo() {
+        return tipoDeShampoo;
     }
 
-    public void setTipoDeShampu(String tipoDeShampu) {
-        this.tipoDeShampu = tipoDeShampu;
+    public void setTipoDeShampoo(String tipoDeShampoo) {
+        if(tipoDeShampoo.isEmpty()){
+            throw new IllegalArgumentException("Error, el Shampoo no puede estar vacio!.");
+        }
+        this.tipoDeShampoo = tipoDeShampoo;
     }
 
     @Override
