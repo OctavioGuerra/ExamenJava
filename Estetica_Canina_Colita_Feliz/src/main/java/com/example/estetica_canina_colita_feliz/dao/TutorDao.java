@@ -7,7 +7,6 @@ import java.sql.SQLException;
 
 public interface TutorDao {
 
-    AtencionMascota buscarPorCodigo(String codigo) throws SQLException;
     Tutor buscarPorRut(String rut) throws SQLException;
     int contarMascotaPorTutor(String rut) throws SQLException;
     void agregarTutor(Tutor tutor) throws SQLException;

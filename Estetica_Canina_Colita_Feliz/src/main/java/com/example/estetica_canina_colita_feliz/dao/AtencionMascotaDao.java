@@ -11,5 +11,5 @@ public interface AtencionMascotaDao {
     void agregar(AtencionMascota nuevo)throws SQLException;
     void actualizar(AtencionMascota mascota) throws SQLException;
     void eliminar(String codigo) throws SQLException;
-
+    AtencionMascota buscarPorCodigo(String codigo) throws SQLException;
 }
