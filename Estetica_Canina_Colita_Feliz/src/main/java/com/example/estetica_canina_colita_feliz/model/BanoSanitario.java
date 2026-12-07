@@ -31,8 +31,22 @@ public class BanoSanitario extends AtencionMascota{
 
     @Override
     public int CalculoDeAtencion() {
-        return 0;
+        int totalDeAtencion = getPrecio();
+        if("Antipulgas".equalsIgnoreCase(tipoDeShampoo)){
+            totalDeAtencion +=3000;
+        }
+        return totalDeAtencion;
     }
 
-
+    @Override
+    public int calcularDuracionMinutos() {
+        int minutosAtencion = 60;
+        if(requiereLimpiezaDeOidos){
+            minutosAtencion += 10;
+        }
+        if("Largo".equalsIgnoreCase(getTipoDePelaje())){
+            minutosAtencion += 15;
+        }
+        return minutosAtencion;
+    }
 }

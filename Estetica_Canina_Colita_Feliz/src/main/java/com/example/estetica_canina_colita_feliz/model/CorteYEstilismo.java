@@ -31,7 +31,22 @@ public class CorteYEstilismo extends AtencionMascota{
 
     @Override
     public int CalculoDeAtencion() {
-        return 0;
+        int totalDeAtencion = getPrecio();
+        if(requiereCortarUnas){
+            totalDeAtencion +=2500;
+        }
+        return totalDeAtencion;
     }
 
+    @Override
+    public int calcularDuracionMinutos() {
+        int minutosAtencion = 40;
+        if(requiereCortarUnas){
+            minutosAtencion += 20;
+        }
+        if("Raza".equalsIgnoreCase(estiloCorte)){
+            minutosAtencion += 15;
+        }
+        return minutosAtencion;
+    }
 }

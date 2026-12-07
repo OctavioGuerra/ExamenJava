@@ -1,6 +1,6 @@
 package com.example.estetica_canina_colita_feliz.model;
 
-public abstract class AtencionMascota {
+public abstract class AtencionMascota implements Agendable {
     private int precio;
     private String fechaDeAtencion;
     private String nombreDeMascota;
