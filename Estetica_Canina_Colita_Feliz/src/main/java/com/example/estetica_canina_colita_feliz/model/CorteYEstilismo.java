@@ -1,11 +1,14 @@
 package com.example.estetica_canina_colita_feliz.model;
 
+import java.util.List;
+
 public class CorteYEstilismo extends AtencionMascota{
+    public static final List<String> EstilosValidos = List.of("Raza", "Verano");
     private String estiloCorte;
     private boolean requiereCortarUnas;
 
-    public CorteYEstilismo(String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, String estiloCorte, boolean requiereCortarUnas) {
-        super(fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
+    public CorteYEstilismo(String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, String estiloCorte, boolean requiereCortarUnas) {
+        super(estado, fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
         this.estiloCorte = estiloCorte;
         this.requiereCortarUnas = requiereCortarUnas;
     }
@@ -15,8 +18,8 @@ public class CorteYEstilismo extends AtencionMascota{
     }
 
     public void setEstiloCorte(String estiloCorte) {
-        if(estiloCorte.isEmpty()){
-            throw new IllegalArgumentException("Error, el estilo de corte no puede estar vacio!.");
+        if(estiloCorte == null || !EstilosValidos.contains(estiloCorte)){
+            throw new IllegalArgumentException("Error, el estilo de corte no puede estar vacio!, Estilos validos: "+EstilosValidos);
         }
         this.estiloCorte = estiloCorte;
     }

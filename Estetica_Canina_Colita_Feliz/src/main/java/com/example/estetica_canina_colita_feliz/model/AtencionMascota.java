@@ -1,20 +1,37 @@
 package com.example.estetica_canina_colita_feliz.model;
 
+import java.util.List;
+
 public abstract class AtencionMascota implements Agendable {
+    public static final List<String> EstadosValidos = List.of("En espera", "En proceso", "Listo", "Entregado");
+    public static final List<String> PelajesValidos = List.of("Corto", "Medio", "Largo");
     private int precio;
     private String fechaDeAtencion;
     private String nombreDeMascota;
     private double pesoKg;
     private String tipoDePelaje;
     private  Tutor tutor;
+    private String estado;
 
-    public AtencionMascota(String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor) {
+    public AtencionMascota(String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor) {
+        this.estado = estado;
         this.fechaDeAtencion = fechaDeAtencion;
         this.nombreDeMascota = nombreDeMascota;
         this.pesoKg = pesoKg;
         this.precio = precio;
         this.tipoDePelaje = tipoDePelaje;
         this.tutor = tutor;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        if(estado == null || !EstadosValidos.contains(estado)){
+            throw new IllegalArgumentException("Error, estado invalido, valores permitidos:" +EstadosValidos);
+        }
+        this.estado = estado;
     }
 
     public String getFechaDeAtencion() {
@@ -67,8 +84,8 @@ public abstract class AtencionMascota implements Agendable {
     }
 
     public void setTipoDePelaje(String tipoDePelaje) {
-        if(tipoDePelaje.isEmpty()){
-            throw new IllegalArgumentException("Error, el tipo de pelaje de la mascota no puede estar vacio!.");
+        if(tipoDePelaje == null || !PelajesValidos.contains(tipoDePelaje)){
+            throw new IllegalArgumentException("Error, el pelaje no puede estar vacio. Pelajes validos:" +PelajesValidos);
         }
         this.tipoDePelaje = tipoDePelaje;
     }

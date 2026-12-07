@@ -1,13 +1,16 @@
 package com.example.estetica_canina_colita_feliz.model;
 
+import java.util.List;
+
 public class BanoSanitario extends AtencionMascota{
+    public static final List<String> ChampusValidos = List.of("Hipoalergenico", "Antipulgas");
     private String tipoDeShampoo;
     private boolean requiereLimpiezaDeOidos;
 
-    public BanoSanitario(String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, boolean requiereLimpiezaDeOidos, String tipoDeShampu) {
-        super(fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
+    public BanoSanitario(String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, boolean requiereLimpiezaDeOidos, String tipoDeShampoo) {
+        super(estado, fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
         this.requiereLimpiezaDeOidos = requiereLimpiezaDeOidos;
-        this.tipoDeShampoo = tipoDeShampu;
+        this.tipoDeShampoo = tipoDeShampoo;
     }
 
     public boolean getRequiereLimpiezaDeOidos() {
@@ -23,8 +26,8 @@ public class BanoSanitario extends AtencionMascota{
     }
 
     public void setTipoDeShampoo(String tipoDeShampoo) {
-        if(tipoDeShampoo.isEmpty()){
-            throw new IllegalArgumentException("Error, el Shampoo no puede estar vacio!.");
+        if(tipoDeShampoo == null || !ChampusValidos.contains(tipoDeShampoo)){
+            throw new IllegalArgumentException("Error, el Shampoo no puede estar vacio!, opciones validas"+ChampusValidos);
         }
         this.tipoDeShampoo = tipoDeShampoo;
     }
