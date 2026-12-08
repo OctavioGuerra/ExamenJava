@@ -5,6 +5,7 @@ import java.util.List;
 public abstract class AtencionMascota implements Agendable {
     public static final List<String> EstadosValidos = List.of("En espera", "En proceso", "Listo", "Entregado");
     public static final List<String> PelajesValidos = List.of("Corto", "Medio", "Largo");
+    private String codigo;
     private int precio;
     private String fechaDeAtencion;
     private String nombreDeMascota;
@@ -13,7 +14,8 @@ public abstract class AtencionMascota implements Agendable {
     private  Tutor tutor;
     private String estado;
 
-    public AtencionMascota(String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor) {
+    public AtencionMascota(String codigo, String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor) {
+        this.codigo = codigo;
         this.estado = estado;
         this.fechaDeAtencion = fechaDeAtencion;
         this.nombreDeMascota = nombreDeMascota;
@@ -21,6 +23,17 @@ public abstract class AtencionMascota implements Agendable {
         this.precio = precio;
         this.tipoDePelaje = tipoDePelaje;
         this.tutor = tutor;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        if(codigo == null || codigo.isEmpty()){
+            throw new IllegalArgumentException("Error, el codigo de atencion no puede estar vacio!.");
+        }
+        this.codigo = codigo;
     }
 
     public String getEstado() {

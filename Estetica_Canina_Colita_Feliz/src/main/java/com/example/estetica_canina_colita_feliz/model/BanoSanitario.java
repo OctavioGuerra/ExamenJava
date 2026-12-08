@@ -7,8 +7,8 @@ public class BanoSanitario extends AtencionMascota{
     private String tipoDeShampoo;
     private boolean requiereLimpiezaDeOidos;
 
-    public BanoSanitario(String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, boolean requiereLimpiezaDeOidos, String tipoDeShampoo) {
-        super(estado, fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
+    public BanoSanitario(String codigo, String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, boolean requiereLimpiezaDeOidos, String tipoDeShampoo) {
+        super(codigo, estado, fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
         this.requiereLimpiezaDeOidos = requiereLimpiezaDeOidos;
         this.tipoDeShampoo = tipoDeShampoo;
     }

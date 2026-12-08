@@ -7,8 +7,8 @@ public class CorteYEstilismo extends AtencionMascota{
     private String estiloCorte;
     private boolean requiereCortarUnas;
 
-    public CorteYEstilismo(String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, String estiloCorte, boolean requiereCortarUnas) {
-        super(estado, fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
+    public CorteYEstilismo(String codigo, String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor, String estiloCorte, boolean requiereCortarUnas) {
+        super(codigo, estado, fechaDeAtencion, nombreDeMascota, pesoKg, precio, tipoDePelaje, tutor);
         this.estiloCorte = estiloCorte;
         this.requiereCortarUnas = requiereCortarUnas;
     }

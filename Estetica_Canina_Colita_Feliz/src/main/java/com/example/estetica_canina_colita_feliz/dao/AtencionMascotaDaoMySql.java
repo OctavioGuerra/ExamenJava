@@ -33,6 +33,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                 String limpieza = rs.getString("tipo_servicio");
                 if(limpieza != null && limpieza.equalsIgnoreCase("BANO")){
                     atencionMascota = new BanoSanitario(
+                            rs.getString("codigo"),
                             rs.getString("estado"),
                             rs.getString("fecha_atencion"),
                             rs.getString("nombre_mascota"),
@@ -45,6 +46,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                     );
                 }else {
                     atencionMascota = new CorteYEstilismo(
+                            rs.getString("codigo"),
                             rs.getString("estado"),
                             rs.getString("fecha_atencion"),
                             rs.getString("nombre_mascota"),
@@ -63,28 +65,29 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
     }
     @Override
     public void agregar(AtencionMascota nuevo) throws SQLException {
-        String sql = "INSERT INTO atencion_mascota (estado, fecha_atencion, nombre_mascota, peso_kg, precio, tipo_pelaje, rut_tutor, tipo_servicio, requiere_limpieza_oidos, tipo_champu, estilo_corte, requiere_corte_unas) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO atencion_mascota (codigo, estado, fecha_atencion, nombre_mascota, peso_kg, precio, tipo_pelaje, rut_tutor, tipo_servicio, requiere_limpieza_oidos, tipo_champu, estilo_corte, requiere_corte_unas) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
         try(Connection con = Conexion.getConnection();
             PreparedStatement ps = con.prepareStatement(sql)){
-            ps.setString(1, nuevo.getEstado());
-            ps.setString(2, nuevo.getFechaDeAtencion());
-            ps.setString(3, nuevo.getNombreDeMascota());
-            ps.setDouble(4, nuevo.getPesoKg());
-            ps.setInt(5, nuevo.getPrecio());
-            ps.setString(6, nuevo.getTipoDePelaje());
-            ps.setString(7, nuevo.getTutor().getRut());
+            ps.setString(1, nuevo.getCodigo());
+            ps.setString(2, nuevo.getEstado());
+            ps.setString(3, nuevo.getFechaDeAtencion());
+            ps.setString(4, nuevo.getNombreDeMascota());
+            ps.setDouble(5, nuevo.getPesoKg());
+            ps.setInt(6, nuevo.getPrecio());
+            ps.setString(7, nuevo.getTipoDePelaje());
+            ps.setString(8, nuevo.getTutor().getRut());
             if(nuevo instanceof BanoSanitario){
-                ps.setString(8,"BANO");
-                ps.setBoolean(9, ((BanoSanitario)nuevo).getRequiereLimpiezaDeOidos());
-                ps.setString(10, ((BanoSanitario)nuevo).getTipoDeShampoo());
-                ps.setString(11, null);
+                ps.setString(9,"BANO");
+                ps.setBoolean(10, ((BanoSanitario)nuevo).getRequiereLimpiezaDeOidos());
+                ps.setString(11, ((BanoSanitario)nuevo).getTipoDeShampoo());
                 ps.setString(12, null);
+                ps.setString(13, null);
             } else {
-                ps.setString(8,"CORTE");
-                ps.setString(9, null);
+                ps.setString(9,"CORTE");
                 ps.setString(10, null);
-                ps.setString(11, ((CorteYEstilismo)nuevo).getEstiloCorte());
-                ps.setBoolean(12, ((CorteYEstilismo)nuevo).isRequiereCortarUnas());
+                ps.setString(11, null);
+                ps.setString(12, ((CorteYEstilismo)nuevo).getEstiloCorte());
+                ps.setBoolean(13, ((CorteYEstilismo)nuevo).isRequiereCortarUnas());
             }
             ps.executeUpdate();
         }
@@ -125,6 +128,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                         }
                         if ("BANO".equalsIgnoreCase(rs.getString("tipo_servicio"))){
                             return new BanoSanitario(
+                                    rs.getString("codigo"),
                                     rs.getString("estado"),
                                     rs.getString("fecha_atencion"),
                                     rs.getString("nombre_mascota"),
@@ -137,6 +141,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                             );
                         }else{
                             return new CorteYEstilismo(
+                                    rs.getString("codigo"),
                                     rs.getString("estado"),
                                     rs.getString("fecha_atencion"),
                                     rs.getString("nombre_mascota"),
@@ -181,6 +186,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                 ps.setString(11, ((CorteYEstilismo)mascota).getEstiloCorte());
                 ps.setBoolean(12, ((CorteYEstilismo)mascota).isRequiereCortarUnas());
             }
+            ps.setString(13, mascota.getCodigo());
             ps.executeUpdate();
         }
     }
