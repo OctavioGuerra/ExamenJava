@@ -9,9 +9,12 @@ import com.example.estetica_canina_colita_feliz.model.CorteYEstilismo;
 import java.sql.SQLException;
 import java.util.List;
 
-public class AtencionMascotaRepository{
+public class AtencionMascotaRepository {
+        private final AtencionMascotaDao dao;
 
-    AtencionMascotaDao dao = new AtencionMascotaDaoMySql();
+        public AtencionMascotaRepository(AtencionMascotaDao dao) {
+            this.dao = dao;
+        }
 
     public List<AtencionMascota> listar() throws SQLException {
         try{

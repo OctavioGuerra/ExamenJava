@@ -9,7 +9,10 @@ import java.sql.SQLException;
 
 public class TutorRepository {
 
-    TutorDao dao = new TutorDaoMySql();
+    private final TutorDao dao;
+    public TutorRepository(TutorDao dao){
+        this.dao = dao;
+    }
 
 
     public Tutor listarTutores(String rut) throws SQLException {
