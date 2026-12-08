@@ -45,6 +45,10 @@ public class AtencionMascotaRepository{
 
     public void agregar(AtencionMascota nuevo) throws SQLException {
         try {
+            String estadoInicial = AtencionMascota.EstadosValidos.get(0);
+            if (!estadoInicial.equals(nuevo.getEstado())) {
+                throw new IllegalArgumentException("Toda atencion nueva debe registrarse en estado: " + estadoInicial);
+            }
             List<AtencionMascota> lista = dao.listar();
             int mascotasTutor = 0;
             int banosActivos = 0;

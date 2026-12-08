@@ -15,8 +15,8 @@ public abstract class AtencionMascota implements Agendable {
     private String estado;
 
     public AtencionMascota(String codigo, String estado, String fechaDeAtencion, String nombreDeMascota, double pesoKg, int precio, String tipoDePelaje, Tutor tutor) {
-        this.codigo = codigo;
-        this.estado = estado;
+        setCodigo(codigo);
+        setEstado(estado);
         this.fechaDeAtencion = fechaDeAtencion;
         this.nombreDeMascota = nombreDeMascota;
         this.pesoKg = pesoKg;
@@ -30,8 +30,8 @@ public abstract class AtencionMascota implements Agendable {
     }
 
     public void setCodigo(String codigo) {
-        if(codigo == null || codigo.isEmpty()){
-            throw new IllegalArgumentException("Error, el codigo de atencion no puede estar vacio!.");
+        if(codigo == null || codigo.isEmpty() || !codigo.matches("^PEL-\\d{4}$")){
+            throw new IllegalArgumentException("Error, el codigo de atencion no puede estar vacio! y debe tener el formato PEL-XXXX.");
         }
         this.codigo = codigo;
     }
@@ -116,4 +116,11 @@ public abstract class AtencionMascota implements Agendable {
 
     public abstract int CalculoDeAtencion();
 
+    public int CalculoDeAtencion(double pesoKg) {
+        int total = CalculoDeAtencion();
+        if(pesoKg > 20.0){
+            total += 2000;
+        }
+        return total;
+    }
 }
