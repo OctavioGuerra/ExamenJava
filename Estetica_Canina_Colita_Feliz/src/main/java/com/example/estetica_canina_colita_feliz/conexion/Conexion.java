@@ -14,7 +14,15 @@ public class Conexion {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
-
+    public static void cerrarConexion(Connection con){
+        try {
+            if(con != null && !con.isClosed()){
+                con.close();
+            }
+        }catch (SQLException e){
+            System.out.println("Error al cerrar conexion: "+e.getMessage());
+        }
+    }
 
     //Creacion de main para testear la conexion con MySQL
     public static void main(String[] args){

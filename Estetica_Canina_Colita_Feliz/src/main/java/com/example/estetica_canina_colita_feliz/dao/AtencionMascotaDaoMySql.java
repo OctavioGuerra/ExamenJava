@@ -90,6 +90,9 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                 ps.setBoolean(13, ((CorteYEstilismo)nuevo).isRequiereCortarUnas());
             }
             ps.executeUpdate();
+            if(ps.executeUpdate() == 0) {
+                throw new SQLException("No se pudo agregar la atención en la base de datos).");
+            }
         }
 
     }
@@ -101,6 +104,9 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, codigo);
             ps.executeUpdate();
+            if(ps.executeUpdate() == 0) {
+                throw new SQLException("No se pudo eliminar la atencion, (codigo inexistente)");
+            }
         }
     }
 
@@ -120,7 +126,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                                 if(rsTutor.next()){
                                     tutor = new Tutor(
                                             rsTutor.getString("rut"),
-                                            rsTutor.getString("nombre_completo"),
+                                            rsTutor.getString("nombre_tutor"),
                                             rsTutor.getInt("telefono")
                                     );
                                 }
@@ -188,6 +194,9 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
             }
             ps.setString(13, mascota.getCodigo());
             ps.executeUpdate();
+            if(ps.executeUpdate() == 0){
+                throw new SQLException("No se encontró la atención para actualizar (código inexistente).");
+            }
         }
     }
 }
