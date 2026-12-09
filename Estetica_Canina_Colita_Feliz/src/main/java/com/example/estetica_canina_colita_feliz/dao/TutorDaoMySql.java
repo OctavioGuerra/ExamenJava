@@ -13,7 +13,7 @@ import java.util.List;
 public class TutorDaoMySql implements TutorDao {
 
     @Override
-    public Tutor listarTutores(String rut) throws SQLException {
+    public Tutor buscarTutorPorRut(String rut) throws SQLException {
         Tutor tutor = null;
         String sql = "SELECT rut, nombreTutor, telefono FROM TUTOR WHERE RUT = (?)";
         try(Connection con = Conexion.getConnection();

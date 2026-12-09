@@ -12,9 +12,9 @@ public class TutorRepository {
     TutorDao dao = new TutorDaoMySql();
 
 
-    public Tutor listarTutores(String rut) throws SQLException {
+    public Tutor buscarTutorPorRut(String rut) throws SQLException {
         try{
-            return dao.listarTutores(rut);
+            return dao.buscarTutorPorRut(rut);
         }
         catch (Exception e) {
             throw new RuntimeException("Error al listar el tutor, Razon: "+e.getMessage());
@@ -36,7 +36,11 @@ public class TutorRepository {
 
     public void agregarTutor(Tutor tutor) throws SQLException {
         try{
+            if (dao.buscarTutorPorRut(tutor.getRut()) != null) {
+                throw new RuntimeException("El tutor con RUT " + tutor.getRut() + " ya está registrado.");
+            }
             dao.agregarTutor(tutor);
+
         }
         catch (Exception e) {
             throw new RuntimeException("Error al agregar el tutor, Razon: "+e.getMessage());
