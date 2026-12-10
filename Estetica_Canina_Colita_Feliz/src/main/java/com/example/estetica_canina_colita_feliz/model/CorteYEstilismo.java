@@ -52,4 +52,9 @@ public class CorteYEstilismo extends AtencionMascota{
         }
         return minutosAtencion;
     }
+
+    @Override
+    public String getNombreTipoServicio() {
+        return "Corte y Estilismo";
+    }
 }

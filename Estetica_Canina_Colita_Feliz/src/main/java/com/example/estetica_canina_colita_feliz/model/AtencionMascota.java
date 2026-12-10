@@ -123,4 +123,7 @@ public abstract class AtencionMascota implements Agendable {
         }
         return total;
     }
+
+
+    public abstract String getNombreTipoServicio();
 }

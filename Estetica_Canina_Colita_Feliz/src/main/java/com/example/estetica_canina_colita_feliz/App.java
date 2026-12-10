@@ -11,7 +11,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/com/example/estetica_canina_colita_feliz/views/atencion-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 898, 578);
+        Scene scene = new Scene(fxmlLoader.load(), 885, 803);
         stage.setTitle("Colita Feliz - Registro de Atención");
         stage.setScene(scene);
         stage.show();

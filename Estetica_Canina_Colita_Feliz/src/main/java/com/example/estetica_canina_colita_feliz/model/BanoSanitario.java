@@ -52,4 +52,9 @@ public class BanoSanitario extends AtencionMascota{
         }
         return minutosAtencion;
     }
+
+    @Override
+    public String getNombreTipoServicio() {
+        return "Baño Sanitario";
+    }
 }
