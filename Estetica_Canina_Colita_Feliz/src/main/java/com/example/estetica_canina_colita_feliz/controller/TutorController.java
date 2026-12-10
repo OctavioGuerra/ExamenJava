@@ -71,6 +71,8 @@ public class TutorController {
 
     }
 
+    //---
+
     private final TutorRepository tutorRepo = new TutorRepository(new TutorDaoMySql());
     private final AtencionMascotaRepository atencionRepo = new AtencionMascotaRepository(new AtencionMascotaDaoMySql());
 
@@ -171,7 +173,11 @@ public class TutorController {
 
     @FXML
     protected void btnLimpiarOnAction(){
-        
+        txtBuscarRut.clear();
+        txtNameTutor.clear();
+        txtTelefonoTutor.clear();
+        txtBuscarRut.requestFocus();
+        mostrarEstado("Campos listos para registros!", "#ADEBB3");
 
     }
 
