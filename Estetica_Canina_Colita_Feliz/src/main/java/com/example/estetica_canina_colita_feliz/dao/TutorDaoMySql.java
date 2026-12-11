@@ -67,9 +67,11 @@ public class TutorDaoMySql implements TutorDao {
             ps.setString(2, tutor.getNombreTutor());
             ps.setInt(3, tutor.getTelefono());
 
-            ps.executeUpdate();
-            if(ps.executeUpdate() == 0) {
-                throw new SQLException("No se pudo eliminar el Tutor (Tutor inexistente)");
+
+            int filasAfectadas= ps.executeUpdate();
+
+            if(filasAfectadas == 0) {
+                throw new SQLException("No se pudo Agregar el Tutor.");
             }
         }
     }

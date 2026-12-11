@@ -192,7 +192,7 @@ public class AtencionController {
             listaObservable.clear();
             listaObservable.addAll(lista);
         } catch (Exception e) {
-            mostrarEstado("Error al cargar atenciones: " + e.getMessage(), "#d32f2f");
+            mostrarEstado("Error al cargar atenciones: " + e.getMessage() , "#d32f2f");
         }
     }
 

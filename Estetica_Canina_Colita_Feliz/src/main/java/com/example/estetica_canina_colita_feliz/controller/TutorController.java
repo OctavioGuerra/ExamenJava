@@ -6,6 +6,7 @@ import com.example.estetica_canina_colita_feliz.model.AtencionMascota;
 import com.example.estetica_canina_colita_feliz.model.Tutor;
 import com.example.estetica_canina_colita_feliz.repository.AtencionMascotaRepository;
 import com.example.estetica_canina_colita_feliz.repository.TutorRepository;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.*;
@@ -14,6 +15,8 @@ import javafx.stage.Stage;
 
 import javafx.event.ActionEvent;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TutorController {
 
@@ -60,6 +63,17 @@ public class TutorController {
     @FXML
     private Button btnVolverOnAction;
 
+    @FXML
+    private Button btnBuscarOnAction;
+
+    @FXML
+    private Button btnGuardarTutorOnAction;
+
+    @FXML
+    private Button btnLimpiarOnAction;
+
+
+
 
     @FXML
     public void initialize(){
@@ -68,6 +82,8 @@ public class TutorController {
         colServicio.setCellValueFactory(new PropertyValueFactory<>("nombreTipoServicio"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colAtencion.setCellValueFactory(new PropertyValueFactory<>("fechaDeAtencion"));
+
+
 
     }
 
@@ -103,13 +119,54 @@ public class TutorController {
                 int cantidadMascotas = tutorRepo.contarMascotaPorTutor(rut);
 
                 if(cantidadMascotas>=4){    //mostramos un mensaje con el label, con advertencia que ya llegó al limite de mascotas y con rojo
-                    mostrarEstado("Tutor encontrado: " + tutorEncontrado.getNombreTutor()+ " -Limite de Mascotas alcanzado (4/4)", "#d32f2f");
+                    mostrarEstado("Tutor encontrado: " + tutorEncontrado.getNombreTutor() + " -Limite de Mascotas alcanzado (4/4)" , "#d32f2f");
 
                 }
                 else {    //sino mostramos un mensaje con el tutor encontrado, con su nombre y la cantidad de mascotas registradas de 4 y en verde por aún no superar los limites
-                    mostrarEstado("Tutor encontrado: "+ tutorEncontrado.getNombreTutor()+ "Mascotas registradas: "+ cantidadMascotas + "/4", "#2e7d32");
+                    mostrarEstado("Tutor encontrado: " + tutorEncontrado.getNombreTutor() + " Mascotas registradas: " + cantidadMascotas + "/4" , "#2e7d32");
 
                 }
+
+                //Creacion de listas para mostrar las atenciones a nombre del tutor
+                List<AtencionMascota> todasLasAtenciones = atencionRepo.listar();
+                List<AtencionMascota> atencionesDelTutor = new ArrayList<>();
+
+                for(AtencionMascota atencion : todasLasAtenciones){
+                    if(atencion.getTutor() != null && atencion.getTutor().getRut().equalsIgnoreCase(rut)){
+                        atencionesDelTutor.add(atencion);
+                    }
+                }
+
+                tablaMascotas.setRowFactory(tv -> new TableRow<AtencionMascota>() {
+                    @Override
+                    protected void updateItem(AtencionMascota item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty || item == null) {
+                            setStyle("");
+                        } else {
+                            switch (item.getEstado()) {
+                                case "En espera":
+                                    setStyle("-fx-background-color: #FFF9C4;");
+                                    break;
+                                case "En proceso":
+                                    setStyle("-fx-background-color: #BBDEFB;");
+                                    break;
+                                case "Listo":
+                                    setStyle("-fx-background-color: #C8E6C9;");
+                                    break;
+                                case "Entregado":
+                                    setStyle("-fx-background-color: #E0E0E0;");
+                                    break;
+                                default:
+                                    setStyle("");
+                                    break;
+                            }
+                        }
+                    }
+                });
+
+                    //visualizacion de las mascotas al nombre del tutor registrado con sus correspondidos colores
+                tablaMascotas.setItems(FXCollections.observableArrayList(atencionesDelTutor));
 
             }
             else{         //Si no hay un tutor registrado, se lanza este mensaje invitandolo a registrar sus datos para guardar, y el color del label en azul
@@ -121,7 +178,7 @@ public class TutorController {
 
 
         } catch (RuntimeException | SQLException e) {
-            mostrarEstado("Error al consultar la base de datos , Razón: "+e.getMessage(),"#d32f2f" );
+            mostrarEstado("Error al consultar la base de datos , Razón: " +e.getMessage() ,"#d32f2f" );
         }
 
 

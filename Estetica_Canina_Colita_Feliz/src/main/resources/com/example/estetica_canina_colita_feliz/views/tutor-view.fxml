@@ -49,8 +49,8 @@
       <Separator layoutX="25.0" layoutY="298.0" prefHeight="3.0" prefWidth="854.0" />
       <Separator layoutX="23.0" layoutY="179.0" orientation="VERTICAL" prefHeight="120.0" prefWidth="0.0" />
       <Separator layoutX="872.0" layoutY="179.0" orientation="VERTICAL" prefHeight="120.0" prefWidth="14.0" />
-      <Button layoutX="738.0" layoutY="81.0" mnemonicParsing="false" onAction="#btnBuscarOnAction" prefHeight="25.0" prefWidth="102.0" text="Buscar/Validar" />
-      <Label fx:id="lblEstadoTutor" layoutX="452.0" layoutY="203.0" prefHeight="86.0" prefWidth="326.0" text="Label" />
+      <Button fx:id="btnBuscarOnAction" layoutX="738.0" layoutY="81.0" mnemonicParsing="false" onAction="#btnBuscarOnAction" prefHeight="25.0" prefWidth="102.0" text="Buscar/Validar" />
+      <Label fx:id="lblEstadoTutor" layoutX="411.0" layoutY="196.0" prefHeight="86.0" prefWidth="451.0" text="Avisos:" />
       <Separator layoutX="22.0" layoutY="331.0" orientation="VERTICAL" prefHeight="300.0" prefWidth="6.0" />
       <Label layoutX="41.0" layoutY="321.0" text="Mascotas Registradas por Tutor">
          <font>
@@ -70,8 +70,8 @@
       </TableView>
       <Separator layoutX="24.0" layoutY="630.0" prefHeight="3.0" prefWidth="854.0" />
       <Separator layoutX="876.0" layoutY="330.0" orientation="VERTICAL" prefHeight="300.0" prefWidth="6.0" />
-      <Button layoutX="188.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnGuardarTutorOnAction" prefHeight="25.0" prefWidth="119.0" text="Guardar Tutor" />
-      <Button layoutX="322.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnLimpiarOnAction" text="Limpiar" />
+      <Button fx:id="btnGuardarTutorOnAction" layoutX="188.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnGuardarTutorOnAction" prefHeight="25.0" prefWidth="119.0" text="Guardar Tutor" />
+      <Button fx:id="btnLimpiarOnAction" layoutX="322.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnLimpiarOnAction" text="Limpiar" />
       <Button fx:id="btnVolverOnAction" layoutX="35.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnVolverOnAction" text="&lt;-- Volver a Atenciones" />
       <Label layoutX="54.0" layoutY="674.0" text="Operación y Gestión">
          <font>
