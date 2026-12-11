@@ -120,7 +120,7 @@ public class TutorController {
             }
 
 
-        } catch (SQLException e) {
+        } catch (RuntimeException | SQLException e) {
             mostrarEstado("Error al consultar la base de datos , Razón: "+e.getMessage(),"#d32f2f" );
         }
 

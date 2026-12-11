@@ -18,14 +18,14 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
     @Override
     public List<AtencionMascota> listar() throws SQLException {
         List<AtencionMascota> lista = new ArrayList<>();
-        String sql = "SELECT * FROM atencion_mascota";
+        String sql = "SELECT a.*, t.rut, t.nombre_tutor, t.telefono FROM atencion_mascota a INNER JOIN tutor t ON a.rut_tutor = t.rut";
         try (Connection con = Conexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()){
                 Tutor tutor = new Tutor(
-                        rs.getString("rut"),
                         rs.getString("nombre_tutor"),
+                        rs.getString("rut"),
                         rs.getInt("telefono")
                 );
 
@@ -42,7 +42,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                             rs.getString("tipo_pelaje"),
                             tutor,
                             rs.getBoolean("requiere_limpieza_oidos"),
-                            rs.getString("tipo_Shampu")
+                            rs.getString("tipo_champu")
                     );
                 }else {
                     atencionMascota = new CorteYEstilismo(
@@ -54,8 +54,8 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                             rs.getInt("precio"),
                             rs.getString("tipo_pelaje"),
                             tutor,
-                            rs.getString("tipo_corte"),
-                            rs.getBoolean("requiere_cortar_uñas")
+                            rs.getString("estilo_corte"),
+                            rs.getBoolean("requiere_corte_unas")
                     );
                 }
                 lista.add(atencionMascota);
@@ -65,7 +65,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
     }
     @Override
     public void agregar(AtencionMascota nuevo) throws SQLException {
-        String sql = "INSERT INTO atencion_mascota (codigo, estado, fecha_atencion, nombre_mascota, peso_kg, precio, tipo_pelaje, rut_tutor, tipo_servicio, requiere_limpieza_oidos, tipo_champu, estilo_corte, requiere_corte_unas) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO atencion_mascota (codigo, estado, fecha_atencion, nombre_mascota, peso_kg, precio, tipo_pelaje, rut_tutor, tipo_servicio, requiere_limpieza_oidos, tipo_champu, estilo_corte, requiere_corte_unas) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
         try(Connection con = Conexion.getConnection();
             PreparedStatement ps = con.prepareStatement(sql)){
             ps.setString(1, nuevo.getCodigo());
@@ -89,7 +89,6 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                 ps.setString(12, ((CorteYEstilismo)nuevo).getEstiloCorte());
                 ps.setBoolean(13, ((CorteYEstilismo)nuevo).isRequiereCortarUnas());
             }
-            ps.executeUpdate();
             if(ps.executeUpdate() == 0) {
                 throw new SQLException("No se pudo agregar la atención en la base de datos).");
             }
@@ -103,7 +102,6 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
         try (Connection con = Conexion.getConnection()){
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, codigo);
-            ps.executeUpdate();
             if(ps.executeUpdate() == 0) {
                 throw new SQLException("No se pudo eliminar la atencion, (codigo inexistente)");
             }
@@ -143,7 +141,7 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                                     rs.getString("tipo_pelaje"),
                                     tutor,
                                     rs.getBoolean("requiere_limpieza_oidos"),
-                                    rs.getString("tipo_Shampu")
+                                    rs.getString("tipo_champu")
                             );
                         }else{
                             return new CorteYEstilismo(
@@ -155,8 +153,8 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                                     rs.getInt("precio"),
                                     rs.getString("tipo_pelaje"),
                                     tutor,
-                                    rs.getString("tipo_corte"),
-                                    rs.getBoolean("requiere_cortar_uñas")
+                                    rs.getString("estilo_corte"),
+                                    rs.getBoolean("requiere_corte_unas")
 
                             );
                         }
@@ -193,7 +191,6 @@ public class AtencionMascotaDaoMySql implements AtencionMascotaDao{
                 ps.setBoolean(12, ((CorteYEstilismo)mascota).isRequiereCortarUnas());
             }
             ps.setString(13, mascota.getCodigo());
-            ps.executeUpdate();
             if(ps.executeUpdate() == 0){
                 throw new SQLException("No se encontró la atención para actualizar (código inexistente).");
             }

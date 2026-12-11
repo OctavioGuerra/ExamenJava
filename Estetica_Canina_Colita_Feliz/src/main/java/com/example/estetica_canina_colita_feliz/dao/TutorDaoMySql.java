@@ -15,7 +15,7 @@ public class TutorDaoMySql implements TutorDao {
     @Override
     public Tutor buscarTutorPorRut(String rut) throws SQLException {
         Tutor tutor = null;
-        String sql = "SELECT rut, nombreTutor, telefono FROM TUTOR WHERE RUT = (?)";
+        String sql = "SELECT rut, nombre_tutor, telefono FROM tutor WHERE rut = (?)";
         try(Connection con = Conexion.getConnection();
             PreparedStatement ps = con.prepareStatement(sql)){
 
@@ -24,8 +24,8 @@ public class TutorDaoMySql implements TutorDao {
             try(ResultSet rs = ps.executeQuery()){
                 if(rs.next()){ //se utiliza un if ya que es para un solo registro por rut, si se necesitara retornar toda la consulta seria un while
                     tutor = new Tutor(
+                            rs.getString("nombre_tutor"),
                             rs.getString("rut"),
-                            rs.getString("nombreTutor"),
                             rs.getInt("telefono")
                     );
                 }
@@ -59,7 +59,7 @@ public class TutorDaoMySql implements TutorDao {
 
     @Override
     public void agregarTutor(Tutor tutor) throws SQLException {
-        String sql ="INSERT INTO TUTOR(rut, nombreTutor, telefono) VALUES(?,?,?)";
+        String sql ="INSERT INTO tutor(rut, nombre_tutor, telefono) VALUES(?,?,?)";
         try(Connection con = Conexion.getConnection();
             PreparedStatement ps = con.prepareStatement(sql)){
 
