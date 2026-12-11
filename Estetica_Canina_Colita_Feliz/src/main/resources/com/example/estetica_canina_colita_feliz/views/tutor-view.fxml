@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="803.0" prefWidth="898.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.estetica_canina_colita_feliz.controller.TutorController">
    <children>
       <Label layoutX="42.0" layoutY="24.0" text="Búsqueda por Tutor">
@@ -73,7 +72,7 @@
       <Separator layoutX="876.0" layoutY="330.0" orientation="VERTICAL" prefHeight="300.0" prefWidth="6.0" />
       <Button layoutX="188.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnGuardarTutorOnAction" prefHeight="25.0" prefWidth="119.0" text="Guardar Tutor" />
       <Button layoutX="322.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnLimpiarOnAction" text="Limpiar" />
-      <Button layoutX="35.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnVolverOnAction" text="&lt;-- Volver a Atenciones" />
+      <Button fx:id="btnVolverOnAction" layoutX="35.0" layoutY="708.0" mnemonicParsing="false" onAction="#btnVolverOnAction" text="&lt;-- Volver a Atenciones" />
       <Label layoutX="54.0" layoutY="674.0" text="Operación y Gestión">
          <font>
             <Font name="System Bold" size="13.0" />

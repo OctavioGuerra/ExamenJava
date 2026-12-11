@@ -8,14 +8,11 @@ import com.example.estetica_canina_colita_feliz.repository.AtencionMascotaReposi
 import com.example.estetica_canina_colita_feliz.repository.TutorRepository;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
-import java.awt.event.ActionEvent;
+import javafx.event.ActionEvent;
 import java.sql.SQLException;
 
 public class TutorController {
@@ -59,6 +56,9 @@ public class TutorController {
     private TableColumn<AtencionMascota, String> colAtencion;
 
     //----
+
+    @FXML
+    private Button btnVolverOnAction;
 
 
     @FXML
