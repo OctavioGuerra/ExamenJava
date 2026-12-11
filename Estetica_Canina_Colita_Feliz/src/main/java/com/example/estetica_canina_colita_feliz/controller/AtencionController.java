@@ -135,16 +135,16 @@ public class AtencionController {
                 } else {
                     switch (item.getEstado()) {
                         case "En espera":
-                            setStyle("-fx-background-color: #FFF9C4;");
+                            setStyle("-fx-background-color: #78BFB5;");
                             break;
                         case "En proceso":
-                            setStyle("-fx-background-color: #BBDEFB;");
+                            setStyle("-fx-background-color: #46A2AC;");
                             break;
                         case "Listo":
-                            setStyle("-fx-background-color: #C8E6C9;");
+                            setStyle("-fx-background-color: #0E84A2;");
                             break;
                         case "Entregado":
-                            setStyle("-fx-background-color: #E0E0E0;");
+                            setStyle("-fx-background-color: #006593;");
                             break;
                         default:
                             setStyle("");
